@@ -1,6 +1,6 @@
 [
     {
-        "id": 1001,
+        "id": "someid",
         "title": "Broken street light",
         "category": "Lighting",
         "priority": 2,
@@ -9,7 +9,7 @@
     },
     {
         "id": 1007,
-        "title": "Pothole on Vitosha Blvd",
+        "title": "",
         "category": "Roads",
         "priority": 1,
         "status": "Submitted",
@@ -19,13 +19,13 @@
         "id": 1015,
         "title": "Graffiti on the school wall",
         "category": "Parks",
-        "priority": 5,
+        "priority": 4.5,
         "status": "Resolved",
         "hoursOpen": 80
     },
     {
         "id": 1023,
-        "title": "Hi",
+        "title": "Some problem",
         "category": "Waste",
         "priority": 3,
         "status": "Waiting for Info",
@@ -43,7 +43,7 @@
         "id": 1050,
         "title": "Fallen tree blocks the path",
         "category": "Parks",
-        "priority": 8,
+        "priority": 4,
         "status": "Submitted",
         "hoursOpen": 12
     },
