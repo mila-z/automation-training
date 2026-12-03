@@ -44,5 +44,16 @@ export function buildReport(valid: readonly ServiceRequest[]): Report {
 
 // Print every status group with its requests, then the invalid items with index, field and message.
 export function printReport(report: Report, invalid: readonly InvalidEntry[]): void {
-  throw new Error('Not implemented: printReport');
+  for (const [status, reportLines] of Object.entries(report)) {
+    console.log(`${status}`);
+    // for (const line of reportLines) {
+    //   console.log(`${line.request.title}, ${line.slaHours}, ${line.overdueHours}`);
+    // }
+    reportLines.forEach(line => console.log(`${line.request.title}, ${line.slaHours}, ${line.overdueHours}`));
+  }
+
+  // for(const entry of invalid) {
+  //   console.log(`${entry.index} - ${entry.field} - ${entry.message}`);
+  // }
+  invalid.forEach(entry => console.log(`${entry.index} - ${entry.field} - ${entry.message}`));
 }
