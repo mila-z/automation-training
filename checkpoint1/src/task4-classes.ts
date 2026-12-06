@@ -20,15 +20,27 @@ import type { ServiceRequest } from './types';
  * then remove it with  this.items.splice(index, 1)[0]
  */
 export class RequestQueue {
+  private items: ServiceRequest[] = [];
+
   add(request: ServiceRequest): void {
-    throw new Error('TODO: implement add');
+    this.items.push(request);
   }
 
   get size(): number {
-    throw new Error('TODO: implement size');
+    return this.items.length;
   }
 
   next(): ServiceRequest {
-    throw new Error('TODO: implement next');
+    if (this.items.length === 0) {
+      throw new Error('Queue is empty');
+    }
+
+    let index = 0;
+
+    for (let i = 1; i < this.items.length; i++) {
+      if (this.items[i].priority < this.items[index].priority) index = i;
+    }
+
+    return this.items.splice(index, 1)[0];
   }
 }
