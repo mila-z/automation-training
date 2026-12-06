@@ -1,10 +1,18 @@
 export function idFormatting (id: number) : string {
+    if (!Number.isInteger(id)) {
+        throw new Error('ID must be an integer');
+    }
+
     // turn an id number into a string
     return "REQ-" + String(id).padStart(3, '0');
 }
 
 
 export function slaCalculation (slaHours: number) : [number, number] {
+    if (slaHours < 0) {
+        throw new Error('SLA hours cannot be negative');
+    }
+
     // calculates the SLA hours into days and remaining hours
     const days: number = Math.floor(slaHours / 24);
     const hours: number = slaHours % 24;

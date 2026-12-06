@@ -20,6 +20,18 @@ describe('id is properly formatted', () => {
     });
 });
 
+test('Should throw an error when ID is not an integer', () => {
+    // Arrange 
+    const id = 1.5;
+
+    // Act 
+    // Function so the error is not thrown before we reach the assertion
+    const action = () => idFormatting(id);
+    
+    // Assert
+    expect(action).toThrow('ID must be an integer');
+});
+
 // testing sla calculation
 // test for zero days, not a full day, a full day and full hour, couple days and full hours, couple days and half hours
 describe('slaCalculation', () => {
@@ -41,6 +53,17 @@ describe('slaCalculation', () => {
         expect(result).toEqual(expected);
     });
 });
+
+test('Should throw an error when SLA hours are negative', () => {
+    // Arrange
+    const slaHours = -5;
+
+    // Act
+    const action = () => slaCalculation(slaHours);
+    expect(action).toThrow('SLA hours cannot be negative');
+
+    // Assert
+})
 
 describe('Overdue status is correctly determined', () => {
     // Arrange
