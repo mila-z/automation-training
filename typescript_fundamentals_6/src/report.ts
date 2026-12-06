@@ -1,4 +1,4 @@
-import type { InvalidEntry, Report, ServiceRequest, ReportLine } from './types.js';
+import type { InvalidEntry, Report, ServiceRequest, ReportLine, CategoryReportLine, CategoryReport } from './types.js';
 import { slaHours, overdueHours } from './sla.js';
 
 // Group the valid requests by status. Inside each group, overdue requests come first.
@@ -38,6 +38,41 @@ export function buildReport(valid: readonly ServiceRequest[]): Report {
     'In Review': inReviewLine,
     'Resolved': resolvedLine 
   };
+
+  return result;
+}
+
+// Organize all valid requests by their category and calculate the number of requests and the average 
+// hours open for each category
+export function buildReportByCategory(valid: readonly ServiceRequest[]) : CategoryReport {
+  const groups: Record<string, ServiceRequest[]> = Object.create(null);
+
+  // initialize 
+  for (const request of valid) {
+    if (!groups[request.category]) {
+      groups[request.category] = [];
+    }
+
+    groups[request.category].push(request);
+  }
+
+  const result: CategoryReport = Object.create(null);
+
+  for (const [category, requests] of Object.entries(groups)) {
+    // let totalHours = 0;
+    // for (const request of requests) {
+    //   totalHours += request.hoursOpen;
+    // }
+    const totalHours = requests.reduce(
+      (total, request) => total + request.hoursOpen,
+      0
+    );
+
+    result[category] = {
+      count: requests.length,
+      averageHoursOpen: totalHours / requests.length
+    };
+  }
 
   return result;
 }
