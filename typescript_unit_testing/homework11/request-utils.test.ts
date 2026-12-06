@@ -19,3 +19,24 @@ describe('id is properly formatted', () => {
         expect(result).toBe(expected);
     });
 });
+
+// testing sla calculation
+// test for zero days, not a full day, a full day and full hour, couple days and full hours, couple days and half hours
+describe('slaCalculation', () => {
+    // Arrange
+    test.each([
+        {slaHours: 0, expected: [0, 0]},
+        {slaHours: 4, expected: [0, 4]},
+        {slaHours: 23, expected: [0, 23]},
+        {slaHours: 24, expected: [1, 0]},
+        {slaHours: 25, expected: [1, 1]},
+        {slaHours: 50, expected: [2, 2]},
+        {slaHours: 25.5, expected: [1, 1.5]},
+    ])('Should convert $slaHours hours to $expected', ({ slaHours, expected }) => {
+        // Act
+        const result = slaCalculation(slaHours);
+
+        // Assert
+        expect(result).toEqual(expected);
+    });
+});
