@@ -25,9 +25,42 @@ describe('isValidTitle', () => {
     expect(result).toBe(true);
   });
 
-  test.todo('returns false for a title with 4 characters');
-  test.todo('returns true for a title with 5 characters');
-  test.todo('returns true for a title with 100 characters');
-  test.todo('returns false for a title with 101 characters');
-  test.todo('ignores spaces around the title');
+  test('returns false for a title with 4 characters', () => {
+    // Arrange
+    const title = "abc";
+
+    // Act
+    const result = isValidTitle(title);
+
+    // Assert
+    expect(result).toBe(false);
+  });
+
+  test('returns true for a title with 5 characters', () => {
+    // Arrange
+    const title = "abcde";
+
+    // Act
+    const result = isValidTitle(title);
+
+    // Assert
+    expect(result).toBe(true);
+  });
+
+  test('returns true for a title with 100 characters', () => {
+    const title = '0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789';
+    const result = isValidTitle(title);
+    expect(result).toBe(true);
+  });
+
+  test('returns false for a title with 101 characters', () => {
+    const title = '0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789M';
+    const result = isValidTitle(title);
+    expect(result).toBe(false);
+  });
+  test('ignores spaces around the title', () => {
+    const title = ' hi ';
+    const result = isValidTitle(title);
+    expect(result).toBe(false);
+  });
 });
