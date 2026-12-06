@@ -37,6 +37,68 @@ describe('slaCalculation', () => {
         const result = slaCalculation(slaHours);
 
         // Assert
+        // (compare arrays by content not by reference)
         expect(result).toEqual(expected);
+    });
+});
+
+describe('Overdue status is correctly determined', () => {
+    // Arrange
+    test.each([
+        {
+            scenario: 'dates are equal',
+            currDate: [10, 6, 2026],
+            deadline: [10, 6, 2026],
+            expected: false
+        },
+        {
+            scenario: 'current day is after deadline',
+            currDate: [11, 6, 2026],
+            deadline: [10, 6, 2026],
+            expected: true
+        },
+        {
+            scenario: 'current day is before deadline',
+            currDate: [9, 6, 2026],
+            deadline: [10, 6, 2026],
+            expected: false
+        },
+        {
+            scenario: 'current month is before dealine',
+            currDate: [30, 6, 2026],
+            deadline: [1, 7, 2026],
+            expected: false
+        },
+        {
+            scenario: 'current month is after deadline',
+            currDate: [1, 7, 2026],
+            deadline: [30, 6, 2026],
+            expected: true
+        },
+        {
+            scenario: 'current year is before deadline',
+            currDate: [10, 6, 2025],
+            deadline: [10, 6, 2026],
+            expected: false
+        },
+        {
+            scenario: 'current year is after deadline',
+            currDate: [10, 6, 2027],
+            deadline: [10, 6, 2026],
+            expected: true
+        }
+    ] satisfies { 
+        // ensure that each test case matches the required structure and that
+        // currDate and deadline are inferred as [number, number, number] instead of number[]
+        scenario: string;
+        currDate: [number, number, number];
+        deadline: [number, number, number];
+        expected: boolean;
+    }[])('Should return $expected when $scenario', ({ currDate, deadline, expected}) => {
+        // Act
+        const result = isOverdue(currDate, deadline);
+
+        // Arrange
+        expect(result).toBe(expected);
     });
 });
