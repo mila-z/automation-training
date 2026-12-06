@@ -13,3 +13,5 @@ export type ServiceRequest = {
 export type InvalidEntry = { index: number; field: string; message: string };
 export type ReportLine = { request: ServiceRequest; slaHours: number; overdueHours: number };
 export type Report = Record<Status, ReportLine[]>;
+export type CategoryReportLine = { count: number; averageHoursOpen: number; };
+export type CategoryReport = Record<string, CategoryReportLine>;
