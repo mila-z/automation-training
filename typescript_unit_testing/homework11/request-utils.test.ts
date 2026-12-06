@@ -102,3 +102,27 @@ describe('Overdue status is correctly determined', () => {
         expect(result).toBe(expected);
     });
 });
+
+describe('Title length is correctly validated', () => {
+    // Arrange
+    test.each([
+        { length: 0, expected: false },
+        { length: 4, expected: false },
+        { length: 5, expected: true },
+        { length: 6, expected: true },
+        { length: 50, expected: true },
+        { length: 99, expected: true },
+        { length: 100, expected: true },
+        { length: 101, expected: false }
+    ])('Should return $expected for a title of length $length', ({ length, expected }) => {
+        // Arrange
+        // Generate the title matching the test criteria
+        const title = 'a'.repeat(length);
+
+        // Act
+        const result = validTitle(title);
+
+        // Assert
+        expect(result).toBe(expected);
+    });
+});
