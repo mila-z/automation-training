@@ -178,3 +178,45 @@ describe('Category is correctly validated', () => {
         expect(result).toBe(expected);
     });
 });
+
+describe('Summary is properly formatted', () => {
+    // Arrange
+    test.each([
+        {
+            id: 1,
+            title: 'Fix broken tree',
+            priority: 2,
+            expected: 'REQ-001: Fix broken tree (P2)'
+        },
+        {
+            id: 12,
+            title: 'Clear streets',
+            priority: 1,
+            expected: 'REQ-012: Clear streets (P1)'
+        },
+        {
+            id: 123,
+            title: 'Replace signs',
+            priority: 3,
+            expected: 'REQ-123: Replace signs (P3)'
+        },
+        {
+            id: 1234,
+            title: 'Paint roads',
+            priority: 4,
+            expected: 'REQ-1234: Paint roads (P4)'
+        },
+        {
+            id: 5,
+            title: 'Check equipment',
+            priority: 5,
+            expected: 'REQ-005: Check equipment (P5)'
+        }
+    ])('Should create summary $expected', ({ id, title, priority, expected }) => {
+        // Act
+        const result = createSummary(id, title, priority);
+
+        // Assert
+        expect(result).toBe(expected);
+    });
+});
