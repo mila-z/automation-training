@@ -126,3 +126,55 @@ describe('Title length is correctly validated', () => {
         expect(result).toBe(expected);
     });
 });
+
+describe('Category is correctly validated', () => {
+    // Arrange
+    test.each([
+        {
+            category: 'Water',
+            allowed: ['Water', 'Waste', 'Roads'],
+            expected: true
+        },
+        {
+            category: 'SomeCategory',
+            allowed: ['Water', 'Waste', 'Roads'],
+            expected: false
+        },
+        {
+            category: 'Water',
+            allowed: [],
+            expected: false
+        },
+        {
+            category: 'water',
+            allowed: ['Water', 'Waste'],
+            expected: false
+        },
+        {
+            category: '',
+            allowed: ['Water', 'Waste'],
+            expected: false
+        },
+        {
+            category: 'Wat',
+            allowed: ['Water'],
+            expected: false
+        },
+        {
+            category: ' Water ',
+            allowed: ['Water'],
+            expected: false
+        },
+        {
+            category: 'Water',
+            allowed: ['Water'],
+            expected: true
+        }
+    ])('Should return $expected for category "$category" in $allowed', ({ category, allowed, expected }) => {
+        // Act
+        const result = isAllowedCategory(category, allowed);
+
+        // Assert
+        expect(result).toBe(expected);
+    });
+});
