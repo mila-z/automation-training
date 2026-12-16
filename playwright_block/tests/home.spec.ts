@@ -14,3 +14,7 @@ test('home page loads', async ({ page }) => {
   const heading = page.getByTestId('cs-all-requests-page').getByRole('heading', {level: 1});
   await expect(heading).toContainText('All Service Requests');
 });
+
+test('filter my requests by status and check every row for that status', async ({page}) => {
+  
+});
