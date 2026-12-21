@@ -8,6 +8,15 @@ export async function step1(page: Page) : Promise<void> {
     await page.getByRole('button', { name: 'Next' }).click();
 }
 
+export async function step1WithoutTitle(page: Page) : Promise<void> {
+    await page.getByRole('textbox', { name: 'Description' }).fill('This is a description of the new request being logged.');
+    await page.getByRole('combobox').click();
+    await page.getByRole('option', { name: 'Roads & Infrastructure' }).click();
+    await page.getByRole('button', { name: 'Next' }).click();
+    await expect(page.getByTestId('cs-new-request-error-title')).toBeVisible();
+    await expect(page.getByText('� 1 error(s) remaining')).toBeVisible();
+}
+
 export async function step2(page: Page) : Promise<void> {
     await page.getByRole('textbox', { name: 'Street Address' }).fill('Some street');
     await page.getByRole('textbox', { name: 'City' }).fill('Sofia');

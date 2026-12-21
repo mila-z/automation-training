@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import {login} from './helpers/auth'
-import {step1, step2, step3, step4, step5} from './helpers/requests'
+import {step1, step2, step3, step4, step5, step1WithoutTitle} from './helpers/requests'
 
 test('new request wizard happy path', async ({page}) => {
     //login as a citizen
@@ -11,12 +11,23 @@ test('new request wizard happy path', async ({page}) => {
     // navigate to new request
     await page.goto('/citizen/requests/new');
 
-    await page.pause();
-
     await step1(page);
     await step2(page);
     await step3(page);
     const filePath = 'tests/fixtures/happyPathFile.jpeg';
     await step4(page, filePath);
     await step5(page);
+});
+
+test('new request wizard with missing required field', async ({page}) => {
+    //login as a citizen
+    const email: string = "john@example.com";
+    const password: string = "password123";
+    await login(page, email, password);
+
+    // navigate to new request
+    await page.goto('/citizen/requests/new');
+
+    await page.pause();
+    await step1WithoutTitle(page);
 });
