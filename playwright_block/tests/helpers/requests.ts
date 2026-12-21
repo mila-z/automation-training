@@ -42,8 +42,19 @@ export async function step3(page: Page) : Promise<void> {
 }
 
 export async function step4(page: Page, filePath?: string) : Promise<void> {
+    await page.pause();
     if (filePath !== undefined && filePath.length !== 0) {
         await page.getByText('??Upload FileDrag and drop').setInputFiles(filePath);
+        await expect(page.getByText(`✓ ${filePath.split('/').pop()}`)).toBeVisible();
+    }
+    await page.getByRole('checkbox', { name: 'I agree to the terms and conditions' }).check();
+    await page.getByRole('button', { name: 'Next' }).click();
+}
+
+export async function step4InvalidFormat(page: Page, filePath?: string) : Promise<void> {
+    if (filePath !== undefined && filePath.length !== 0) {
+        await page.getByText('??Upload FileDrag and drop').setInputFiles(filePath);
+        await expect(page.getByText(`✓ ${filePath.split('/').pop()}`)).not.toBeVisible();
     }
     await page.getByRole('checkbox', { name: 'I agree to the terms and conditions' }).check();
     await page.getByRole('button', { name: 'Next' }).click();
