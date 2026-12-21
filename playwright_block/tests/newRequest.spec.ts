@@ -3,7 +3,9 @@ import {login} from './helpers/auth'
 
 test('complete 1 and 2 step of new request wizard with valid data', async ({page}) => {
     //login as a citizen
-    await login(page, "john@example.com", "password123");
+    const email: string = "john@example.com";
+    const password: string = "password123";
+    await login(page, email, password);
 
     // navigate to new request
     await page.goto('/citizen/requests/new');
