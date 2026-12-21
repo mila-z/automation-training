@@ -1,20 +1,31 @@
 import { test, expect } from '@playwright/test';
+import { login } from './helpers/auth'
 
 test('home page loads', async ({ page }) => {
-  //login as a citizen
-  await page.goto('/login');
-
-  const loginAsCitizenButton = page.getByTestId('cs-prefill-citizen');
-  const loginButton = page.getByTestId('cs-login-submit');
-
-  await loginAsCitizenButton.click();
-  await loginButton.click();
-  
-  //validate home page
-  const heading = page.getByTestId('cs-all-requests-page').getByRole('heading', {level: 1});
-  await expect(heading).toContainText('All Service Requests');
+  const email: string = "john@example.com";
+  const password: string = "password123";
+  // validation is in the login function
+  await login(page, email, password);
 });
 
 test('filter my requests by status and check every row for that status', async ({page}) => {
-  
+  await page.pause();
+  const email: string = "john@example.com";
+  const password: string = "password123";
+  await login(page, email, password);
+
+  const statuses: string[] = ['Submitted', 'In Progress', 'Waiting on Citizen', 'Resolved', 'Closed'];
+
+  for (const status of statuses) {
+    // filter by status
+    await page.getByTestId('cs-filter-status').getByRole('combobox').click();
+    await page.getByRole('option', {name: status, exact: true}).click();
+
+    // get all the rows
+    const rows = page.getByRole('rowgroup').last().getByRole('row');
+    // check that each row contains the status
+    for (const row of await rows.all()) {
+      await expect(row).toContainText(status);
+    }
+  }
 });
