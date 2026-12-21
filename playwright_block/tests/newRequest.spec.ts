@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import {login} from './helpers/auth'
+import {step1, step2, step3, step4, step5} from './helpers/requests'
 
-test('complete 1 and 2 step of new request wizard with valid data', async ({page}) => {
+test('new request wizard happy path', async ({page}) => {
     //login as a citizen
     const email: string = "john@example.com";
     const password: string = "password123";
@@ -10,17 +11,12 @@ test('complete 1 and 2 step of new request wizard with valid data', async ({page
     // navigate to new request
     await page.goto('/citizen/requests/new');
 
-    // step 1
-    await page.getByRole('textbox', { name: 'Title' }).fill("New Request");
-    await page.getByRole('textbox', { name: 'Description' }).fill('This is a description of the new request being logged.');
-    await page.getByRole('combobox').click();
-    await page.getByRole('option', { name: 'Roads & Infrastructure' }).click();
-    await page.getByRole('button', { name: 'Next' }).click();
-    
-    // step 2
-    await page.getByRole('textbox', { name: 'Street Address' }).fill('Some street');
-    await page.getByRole('textbox', { name: 'City' }).fill('Sofia');
-    await page.getByRole('textbox', { name: 'Postal Code' }).fill('1000');
-    await page.getByRole('textbox', { name: 'Location Description' }).fill('Some location');
-    await page.getByRole('button', { name: 'Next' }).click();
+    await page.pause();
+
+    await step1(page);
+    await step2(page);
+    await step3(page);
+    const filePath = 'tests/fixtures/happyPathFile.jpeg';
+    await step4(page, filePath);
+    await step5(page);
 });
