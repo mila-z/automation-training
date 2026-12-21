@@ -42,7 +42,6 @@ export async function step3(page: Page) : Promise<void> {
 }
 
 export async function step4(page: Page, filePath?: string) : Promise<void> {
-    await page.pause();
     if (filePath !== undefined && filePath.length !== 0) {
         await page.getByText('??Upload FileDrag and drop').setInputFiles(filePath);
         await expect(page.getByText(`✓ ${filePath.split('/').pop()}`)).toBeVisible();
