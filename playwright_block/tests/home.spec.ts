@@ -6,6 +6,8 @@ test('home page loads', async ({ page }) => {
   const password: string = "password123";
   // validation is in the login function
   await login(page, email, password);
+  const dashboardHeader = page.getByRole('heading', {level: 1, name: /All Service Requests/});
+  await expect(dashboardHeader).toBeVisible();
 });
 
 test('filter my requests by status and check every row for that status', async ({page}) => {

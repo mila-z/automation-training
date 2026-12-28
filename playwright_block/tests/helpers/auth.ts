@@ -10,7 +10,4 @@ export async function login(page: Page, email: string, password: string) : Promi
     await emailField.fill(email);
     await passwordField.fill(password);
     await loginButton.click();
-
-    const dashboardHeader = page.getByRole('heading', {level: 1, name: /All Service Requests/});
-    await expect(dashboardHeader).toBeVisible();
 }

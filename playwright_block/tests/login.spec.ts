@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 
 test('login page shows all the fields', async ({page}) => {
     await page.goto('/login');
+    const dashboardHeader = page.getByRole('heading', {level: 1, name: /All Service Requests/});
+    await expect(dashboardHeader).toBeVisible();
 
     const heading = page.getByTestId('cs-login-title');
     const emailField = page.getByTestId('cs-login-email');

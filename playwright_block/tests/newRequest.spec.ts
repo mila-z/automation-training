@@ -7,6 +7,8 @@ test('new request wizard happy path', async ({page}) => {
     const email: string = "john@example.com";
     const password: string = "password123";
     await login(page, email, password);
+    const dashboardHeader = page.getByRole('heading', {level: 1, name: /All Service Requests/});
+    await expect(dashboardHeader).toBeVisible();
 
     // navigate to new request
     await page.goto('/citizen/requests/new');
@@ -24,6 +26,8 @@ test('new request wizard with missing required field', async ({page}) => {
     const email: string = "john@example.com";
     const password: string = "password123";
     await login(page, email, password);
+    const dashboardHeader = page.getByRole('heading', {level: 1, name: /All Service Requests/});
+    await expect(dashboardHeader).toBeVisible();
 
     // navigate to new request
     await page.goto('/citizen/requests/new');
@@ -36,6 +40,8 @@ test('new request wizard with too short request title', async ({page}) => {
     const email: string = "john@example.com";
     const password: string = "password123";
     await login(page, email, password);
+    const dashboardHeader = page.getByRole('heading', {level: 1, name: /All Service Requests/});
+    await expect(dashboardHeader).toBeVisible();
 
     // navigate to new request
     await page.goto('/citizen/requests/new');
@@ -48,6 +54,8 @@ test('new request wizard with invalid upload format', async({page}) => {
     const email: string = "john@example.com";
     const password: string = "password123";
     await login(page, email, password);
+    const dashboardHeader = page.getByRole('heading', {level: 1, name: /All Service Requests/});
+    await expect(dashboardHeader).toBeVisible();
 
     // navigate to new request
     await page.goto('/citizen/requests/new');
